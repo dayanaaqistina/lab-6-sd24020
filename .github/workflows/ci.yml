@@ -21,6 +21,8 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
+      - name: Train all models
+        run: python -m mlops_lab.train_all
       - name: Lint (check code style and simple mistakes)
         run: ruff check .
       - name: Test
